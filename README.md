@@ -62,8 +62,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-## 저작권과 이용
+## 저자 연락처
 
-- 김동균(현 김해수남고등학교 정보교사, 전 대구과학고등학교, 대구SW마이스터고등학교 교사)
-- 수업·연수 목적의 비영리 활용을 환영합니다.
-- 소개 블로그 : https://blog.naver.com/nabilera1/100020953719
+- 김동균(nabilera1@naver.com)
+- [teacher.wikidocs.net](https://teacher.wikidocs.net)

@@ -1,0 +1,24 @@
+# GitHub Pages(Jekyll) 설정. 위키독스 동기화에는 영향을 주지 않습니다.
+title: 텍스트 기반 게임 프로젝트를 구현하며 배우는 파이썬 프로그래밍
+description: 업다운, 가위바위보부터 클래스로 만든 핑퐁까지. 22차시 고등학교 「정보」 파이썬 수업 자료
+lang: ko
+url: https://nabilera1.github.io
+baseurl: /python_lecture_game_pingpong
+repository: nabilera1/python_lecture_game_pingpong
+
+author:
+  name: 김동균
+  email: nabilera1@naver.com
+  site: teacher.wikidocs.net
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page

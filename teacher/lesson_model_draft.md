@@ -1,5 +1,6 @@
 (고) 알고리즘과 프로그래밍 수업 모형 구성  
-김해수남고 김동균  
+김동균(nabilera1@naver.com)  
+[teacher.wikidocs.net](https://teacher.wikidocs.net)  
 
 ## Ⅰ. 교육과정 분석
 

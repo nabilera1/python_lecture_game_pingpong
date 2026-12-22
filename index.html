@@ -1,0 +1,79 @@
+---
+layout: base
+---
+{%- include toc_links.html -%}
+{%- assign repo = "https://github.com/" | append: site.repository -%}
+<main id="main">
+<section class="hero">
+  <div class="say">
+    <h1>게임을 만들며 배우는 파이썬 프로그래밍</h1>
+    <p>업다운과 가위바위보에서 시작해, 클래스로 만든 핑퐁과 나만의 게임까지. 고등학교 「정보」 '알고리즘과 프로그래밍' 단원을 위한 22차시 수업 자료입니다.</p>
+    <p class="go"><a class="btn" href="{{ '/pages/01-01-play-algorithm.html' | relative_url }}">1차시 시작하기</a><a class="btn line" href="{{ repo }}/archive/refs/heads/main.zip">전체 자료 받기 (ZIP)</a></p>
+  </div>
+  <div class="play">
+    <canvas id="court" width="800" height="500" tabindex="0" role="img" aria-label="브라우저에서 해 보는 핑퐁 게임. 왼쪽 패들은 W와 S, 오른쪽 패들은 위아래 화살표 키로 움직입니다."></canvas>
+    <div class="ctl">
+      <button id="solo" type="button">혼자 하기</button><button id="duo" type="button">둘이 하기</button>
+      <p id="msg" aria-live="polite">17차시에 완성하는 게임입니다. 먼저 5점을 내면 승리합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>문제 발견에서 공유까지, 6단계로 나아갑니다</h2>
+  <ol class="stages">
+    {% for s in site.data.stages %}<li style="--n:{{ s.size }}"><b>{{ s.name }}</b><span>{{ s.range }}</span></li>{% endfor %}
+  </ol>
+</section>
+
+<section class="band" id="lessons">
+  <h2>22차시 수업</h2>
+  {% assign open = false %}
+  {% for item in toc offset: 1 %}
+    {% assign url = item | split: '"' | first %}
+    {% assign title = item | split: '>' | slice: 1, 1 | first | split: '<' | first %}
+    {% assign head = title | split: '.' | first %}
+    {% assign name = title | remove_first: head | remove_first: '. ' %}
+    {% if head.size == 2 %}
+      {% if open %}</ul></div>{% assign open = false %}{% endif %}
+      {% assign no = name | slice: 0, 2 %}
+      {% if no contains '부' and head != "06" %}
+        {% assign open = true %}
+        <div class="part p{{ head }}"><h3><a href="{{ url }}"><span>{{ no }}</span>{{ name | remove_first: no }}</a></h3><ul>
+      {% endif %}
+    {% elsif head contains '차시' and open %}
+      {% assign n = head | remove: '차시' | plus: 0 %}
+      {% assign at = n | minus: 1 %}{% assign info = site.data.lessons[at] %}
+      {% assign file = url | split: '/' | last | remove: '.html' %}
+      {% assign slug = file | slice: 3, 99 %}
+      <li><b>{{ n }}</b><div><a href="{{ url }}">{{ name }}</a><span>{{ info.game }}</span></div>
+      <p><a href="{{ repo }}/raw/main/slides/{{ slug }}.pptx" aria-label="{{ n }}차시 PPT 내려받기">PPT</a><a href="{{ '/worksheets/ws' | append: slug | append: '.html' | relative_url }}" aria-label="{{ n }}차시 활동지">활동지</a></p></li>
+    {% endif %}
+  {% endfor %}
+  {% if open %}</ul></div>{% endif %}
+</section>
+
+<section class="band kit" id="teacher">
+  <div>
+    <h2>수업 준비 자료</h2>
+    <ul>
+      <li><a href="{{ '/pages/06-1-answers.html' | relative_url }}">퀴즈·코딩 테스트 정답과 해설</a></li>
+      <li><a href="{{ '/pages/06-2-rubric.html' | relative_url }}">교사용 평가 루브릭</a></li>
+      <li><a href="{{ '/pages/06-3-teacher-training.html' | relative_url }}">교사 연수 가이드</a></li>
+      <li><a href="{{ repo }}/raw/main/worksheets/all_worksheets.pdf">학생 활동지 전체 (인쇄용 PDF)</a></li>
+      <li><a href="{{ '/pages/06-5-cheatsheet.html' | relative_url }}">파이썬 문법 요약 카드</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>내 컴퓨터에서 실행하기</h2>
+    <p>Python 3.10 이상이 필요하고, 핑퐁은 pygame 2.5 이상을 함께 씁니다. 자세한 순서는 <a href="{{ '/pages/00-2-setup.html' | relative_url }}">개발 환경 준비하기</a>에 있습니다.</p>
+    <pre><code>cd source/text_games
+python 01_updown_basic.py
+
+cd ../pingpong
+pip install -r requirements.txt
+python main.py</code></pre>
+  </div>
+</section>
+</main>
+<script src="{{ '/assets/js/pong.js' | relative_url }}"></script>

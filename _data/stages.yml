@@ -1,0 +1,7 @@
+# 6단계 문제 해결 모형. size는 차시 수입니다.
+- { name: "문제 발견", range: "1차시", size: 1 }
+- { name: "문제 구조화", range: "2~3차시", size: 2 }
+- { name: "컴퓨팅 설계", range: "4~7차시", size: 4 }
+- { name: "구현", range: "8~17차시", size: 10 }
+- { name: "테스트 및 개선", range: "18차시", size: 1 }
+- { name: "공유·확장", range: "19~22차시", size: 4 }

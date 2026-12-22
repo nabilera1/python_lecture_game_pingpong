@@ -1,0 +1,46 @@
+{%- assign heading = page.title | default: "학습 자료" -%}
+{%- if page.path contains "pages/" -%}
+  {%- include toc_links.html -%}
+  {%- assign current_url = page.url | relative_url -%}
+  {%- for item in toc offset: 1 -%}
+    {%- assign url = item | split: '"' | first -%}
+    {%- if url == current_url -%}{%- assign heading = item | split: '>' | slice: 1, 1 | first | split: '<' | first -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ heading }} | 파이썬 게임 프로젝트{% endif %}</title>
+<meta name="description" content="{{ site.description }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffe650">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:image" content="{{ '/assets/pingpong_screen.png' | absolute_url }}">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="28" height="28">파이썬 게임 프로젝트</a>
+  <nav aria-label="주요 메뉴">
+    <a href="{{ '/#lessons' | relative_url }}">차시</a>
+    <a href="{{ '/#teacher' | relative_url }}">자료</a>
+    <a href="https://github.com/{{ site.repository }}">GitHub</a>
+  </nav>
+</header>
+{{ content }}
+<footer class="foot">
+  <div>
+    <h2>저자 연락처</h2>
+    <p>{{ site.author.name }}(<a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>)<br>
+    <a href="https://{{ site.author.site }}">{{ site.author.site }}</a></p>
+  </div>
+</footer>
+<script src="{{ '/assets/js/site.js' | relative_url }}" data-base="{{ '/' | relative_url }}" data-repo="{{ site.repository }}"></script>
+</body>
+</html>
