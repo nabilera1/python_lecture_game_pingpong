@@ -1,0 +1,32 @@
+---
+layout: base
+---
+{%- assign current_url = page.url | relative_url -%}
+{%- assign current_group = page.path | split: '/' | last | slice: 0, 2 -%}
+{%- capture nav -%}{% include nav.html %}{%- endcapture -%}
+{%- assign heading = "" -%}{%- assign prev = "" -%}{%- assign next = "" -%}{%- assign last = "" -%}{%- assign found = false -%}
+{%- for item in toc offset: 1 -%}
+  {%- assign url = item | split: '"' | first -%}
+  {%- if found and next == "" -%}{%- assign next = item -%}{%- endif -%}
+  {%- if url == current_url -%}
+    {%- assign found = true -%}{%- assign prev = last -%}
+    {%- assign heading = item | split: '>' | slice: 1, 1 | first | split: '<' | first -%}
+  {%- endif -%}
+  {%- assign last = item -%}
+{%- endfor -%}
+<div class="shell">
+  <aside class="side">
+    <details class="menu" open><summary>목차</summary><nav aria-label="목차">{{ nav }}</nav></details>
+  </aside>
+  <main id="main" class="doc">
+    {% if found %}<h1>{{ heading }}</h1>{% endif %}
+    {{ content }}
+    {% if found %}
+    <nav class="pager" aria-label="이전, 다음 페이지">
+      {% if prev != "" %}<a rel="prev" href="{{ prev | split: '"' | first }}"><small>이전</small>{{ prev | split: '>' | slice: 1, 1 | first | split: '<' | first }}</a>{% endif %}
+      {% if next != "" %}<a rel="next" href="{{ next | split: '"' | first }}"><small>다음</small>{{ next | split: '>' | slice: 1, 1 | first | split: '<' | first }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+  <nav class="onpage" aria-label="이 페이지의 내용"></nav>
+</div>

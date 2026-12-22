@@ -1,0 +1,19 @@
+{%- include toc_links.html -%}
+{%- assign open = false -%}
+{%- for item in toc offset: 1 -%}
+  {%- assign url = item | split: '"' | first -%}
+  {%- assign title = item | split: '>' | slice: 1, 1 | first | split: '<' | first -%}
+  {%- assign head = title | split: '.' | first -%}
+  {%- assign here = false -%}
+  {%- if url == current_url -%}{%- assign here = true -%}{%- endif -%}
+  {%- if head.size == 2 -%}
+    {%- if open -%}</div></details>{%- endif -%}
+    {%- assign open = true -%}
+    {%- assign group = url | split: '/' | last | slice: 0, 2 -%}
+<details{% if group == current_group %} open{% endif %}><summary>{{ title }}</summary><div>
+<a href="{{ url }}"{% if here %} aria-current="page"{% endif %}>{% if head == "00" %}이 책은 이런 분께{% else %}{{ title | split: '. ' | last | split: ' ' | first }} 소개{% endif %}</a>
+  {%- else -%}
+<a href="{{ url }}"{% if head.size > 4 and title contains '정답과 해설' %} class="deep"{% endif %}{% if here %} aria-current="page"{% endif %}>{{ title }}</a>
+  {%- endif -%}
+{%- endfor -%}
+{%- if open -%}</div></details>{%- endif -%}

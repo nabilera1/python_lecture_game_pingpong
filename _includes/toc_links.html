@@ -1,0 +1,4 @@
+{%- comment -%} TOC.md의 링크를 "주소">제목" 조각 배열(toc)로 만든다. 목차는 TOC.md 한 곳에서만 고치면 된다. {%- endcomment -%}
+{%- assign toc_page = site.pages | where: "path", "TOC.md" | first -%}
+{%- assign toc_html = toc_page.content | markdownify -%}
+{%- assign toc = toc_html | split: '<a href="' -%}
